@@ -2,7 +2,7 @@ pipeline {
     agent any 
 
     environment {
-        DOCKER_CREDENTIALS_ID = 'sanwuya-dockerhub'  
+        DOCKER_CREDENTIALS_ID = 'roseaw-dockerhub'  
         DOCKER_IMAGE = 'cithit/sanwuya-lab4-1'                                   //<-----change this to your MiamiID!
         IMAGE_TAG = "build-${BUILD_NUMBER}"
         GITHUB_URL = 'https://github.com/YawSanwu/225-lab4-1.git'     //<-----change this to match this new repository!
@@ -21,7 +21,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
-                    docker.withRegistry('https://registry.hub.docker.com', 'sanwuya-dockerhub') {
+                    docker.withRegistry('https://registry.hub.docker.com', 'roseaw-dockerhub') {
                         docker.build("${DOCKER_IMAGE}:${IMAGE_TAG}")
                 }
             }
